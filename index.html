@@ -1,1 +1,742 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Tablice WST - PIXEL 1:1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+
+  .boards-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* =========================================================
+     1. TABLICA CZOŁOWA / WEWNĘTRZNA (1600x900)
+     ========================================================= */
+  .viewport-front {
+    width: min(85vw, calc(48vh * 1600 / 900));
+    aspect-ratio: 1600 / 900;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    flex-shrink: 0;
+  }
+
+  .screen-front {
+    width: 1600px;
+    height: 900px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+    background: linear-gradient(180deg, #F7F8FA 0%, #DEE2E6 100%);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .line-box {
+    position: absolute;
+    left: 5px;
+    top: 4px;
+    width: 226px;
+    height: 226px;
+    background: #33677E;
+    color: #DFE4E7;
+    font-size: 138px;
+    font-weight: bold;
+    letter-spacing: -4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .direction-bar {
+    position: absolute;
+    left: 235px;
+    top: 4px;
+    width: 1360px;
+    height: 85px;
+    background: #33A3D5;
+    color: #031B36;
+    font-size: 62px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stop-info {
+    position: absolute;
+    left: 235px;
+    top: 90px;
+    width: 1063px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stop-label {
+    font-family: 'Roboto', Helvetica, sans-serif;
+    font-size: 35px;
+    font-weight: 400;
+    color: #363B40;
+    margin-bottom: 14px;
+  }
+
+  .stop-name {
+    font-size: 46px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #1F2429;
+  }
+
+  .time-box {
+    position: absolute;
+    left: 1298px;
+    top: 95px;
+    width: 297px;
+    height: 94px;
+    background: #CCCCCC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    font-weight: bold;
+    color: #2A2F33;
+  }
+
+  .date-box {
+    position: absolute;
+    left: 1298px;
+    top: 194px;
+    width: 297px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    color: #363B40;
+  }
+
+  /* =========================================================
+     2. TABLICA BOCZNA Z KORALIKAMI (1920x475 - PIXEL XTL)
+     ========================================================= */
+  .viewport-side {
+    width: min(94vw, calc(43vh * 1920 / 475));
+    aspect-ratio: 1920 / 475;
+    position: relative;
+    overflow: hidden;
+    background: #E8EAED;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    flex-shrink: 0;
+  }
+
+  .screen-side {
+    width: 1920px;
+    height: 475px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+    background: linear-gradient(180deg, #F7F8FA 0%, #DEE2E6 100%);
+    font-family: 'Roboto', Arial, sans-serif;
+  }
+
+  .side-top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    height: 82px;
+    display: flex;
+  }
+
+  .side-line-box {
+    width: 295px;
+    height: 82px;
+    background: #33677E;
+    color: #DFE4E7;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 58px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 3px solid #ECEFF2;
+  }
+
+  .side-dir-box {
+    width: 1625px;
+    height: 82px;
+    background: #33A3D5;
+    color: #031B36;
+    font-family: 'Roboto', Arial, sans-serif;
+    font-size: 72px;
+    font-weight: 400;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.5px;
+    line-height: 1;
+  }
+
+  .side-left-col {
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 295px;
+    height: 393px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 18px;
+  }
+
+  .crest-placeholder {
+    width: 145px;
+    height: 175px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .crest-placeholder img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .side-city {
+    font-size: 22px;
+    font-weight: 400;
+    color: #363B40;
+    margin-bottom: 8px;
+  }
+
+  .side-date {
+    font-size: 21px;
+    font-weight: 400;
+    color: #363B40;
+    margin-bottom: 14px;
+  }
+
+  .side-clock {
+    font-size: 58px;
+    font-weight: 700;
+    color: #2A2F33;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .route-area {
+    position: absolute;
+    top: 82px;
+    left: 295px;
+    width: 1625px;
+    height: 331px;
+  }
+
+  .route-track {
+    position: absolute;
+    top: 256px;
+    height: 11px;
+    background: #1B5E80;
+  }
+
+  .stop-node {
+    position: absolute;
+    top: 5.5px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stop-label-diag {
+    position: absolute;
+    bottom: 20px;
+    left: 3px;
+    transform: rotate(-44deg);
+    transform-origin: bottom left;
+    white-space: nowrap;
+    font-family: 'Roboto Condensed', 'Roboto', Arial, sans-serif;
+    font-weight: 400;
+    color: #3F454C;
+    letter-spacing: -0.2px;
+  }
+
+  .stop-node.passed .stop-label-diag {
+    color: #8E96A0;
+  }
+
+  .stop-node.active .stop-label-diag {
+    color: #1F2429;
+  }
+
+  .stop-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #E8EBEE;
+    border: 4.5px solid #1B5E80;
+    box-shadow: inset 0 0 0 3.5px #FFFFFF;
+    z-index: 2;
+  }
+
+  .stop-node.passed .stop-circle {
+    border-color: #829EAE;
+    box-shadow: inset 0 0 0 3.5px #FFFFFF;
+  }
+
+  .stop-node.active .stop-circle {
+    border-color: #B22828;
+    box-shadow: inset 0 0 0 3.5px #FFFFFF;
+  }
+
+  .segment-time {
+    position: absolute;
+    top: 16px;
+    font-size: 13px;
+    color: #4A5158;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .side-bottom-bar {
+    position: absolute;
+    top: 413px;
+    left: 295px;
+    width: 1625px;
+    height: 62px;
+    background: #2C6E8A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 36px;
+    color: #DCE8EE;
+    line-height: 1;
+  }
+
+  .side-bottom-bar .lbl {
+    font-weight: 400;
+  }
+
+  .side-bottom-bar .val {
+    font-weight: 700;
+  }
+
+  /* --- PANEL STEROWNIKA --- */
+  .toggle-panel-btn {
+    position: fixed;
+    bottom: 14px;
+    right: 14px;
+    z-index: 100;
+    background: #1C2F31;
+    color: #fff;
+    border: 1px solid #3c5d61;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .toggle-panel-btn:hover { opacity: 1; }
+
+  .control-panel {
+    position: fixed;
+    bottom: 54px;
+    right: 14px;
+    width: 300px;
+    background: #1e2426;
+    color: #eee;
+    border: 1px solid #3c5d61;
+    border-radius: 8px;
+    padding: 14px;
+    z-index: 99;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .control-panel.hidden { display: none; }
+  .control-panel h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #7cc4e4;
+    border-bottom: 1px solid #333;
+    padding-bottom: 6px;
+  }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; margin-bottom: 4px; color: #bbb; font-size: 12px; }
+  .field select {
+    width: 100%;
+    background: #121617;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .nav-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .btn {
+    flex: 1;
+    background: #1D6387;
+    color: #fff;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .btn:hover { background: #267ba6; }
+  .btn-secondary { background: #374245; }
+  .btn-secondary:hover { background: #4a585c; }
+  .status-info {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #aaa;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+  <div class="boards-wrapper">
+    <!-- EKRAN 1: TABLICA CZOŁOWA / WEWNĘTRZNA -->
+    <div class="viewport-front" id="vpFront">
+      <div class="screen-front" id="screenFront">
+        <div class="line-box" id="liniaFront">J1</div>
+        <div class="direction-bar" id="kierunekFront">Janowice Szkoła</div>
+        <div class="stop-info">
+          <div class="stop-label" id="etykietaFront">Przystanek:</div>
+          <div class="stop-name" id="przystanekFront">Wieliczka Centrum Dw.</div>
+        </div>
+        <div class="time-box" id="czasFront">11 29</div>
+        <div class="date-box" id="dataFront">07 Styczeń 2022</div>
+      </div>
+    </div>
+
+    <!-- EKRAN 2: TABLICA BOCZNA Z KORALIKAMI -->
+    <div class="viewport-side" id="vpSide">
+      <div class="screen-side" id="screenSide">
+        <div class="side-top-bar">
+          <div class="side-line-box" id="liniaSide">J1</div>
+          <div class="side-dir-box" id="kierunekSide">JANOWICE SZKOŁA</div>
+        </div>
+
+        <div class="side-left-col">
+          <div class="crest-placeholder" id="crestSlot">
+            <img src="https://i.postimg.cc/BvB3C1TY/herb-wieliczka.png" alt="Herb Wieliczki">
+          </div>
+          <div class="side-city">Wieliczka</div>
+          <div class="side-date" id="dataSide">07 Styczeń 2022</div>
+          <div class="side-clock" id="czasSide">11:29</div>
+        </div>
+
+        <div class="route-area">
+          <div class="route-track" id="routeTrack"></div>
+        </div>
+
+        <div class="side-bottom-bar">
+          <span class="lbl" id="etykietaSide">Przystanek:</span>
+          <span class="val" id="przystanekSide">Wieliczka Centrum Dw.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="toggle-panel-btn" onclick="togglePanel()">Sterownik [H]</button>
+
+  <div class="control-panel hidden" id="panel">
+    <h3>Sterownik tablic PIXEL</h3>
+    
+    <div class="field">
+      <label>Linia:</label>
+      <select id="selectLine" onchange="onLineChange()"></select>
+    </div>
+
+    <div class="field">
+      <label>Kierunek:</label>
+      <select id="selectDir" onchange="onDirChange()"></select>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="prevStep()">◀ Poprzedni [←]</button>
+      <button class="btn" onclick="nextStep()">Następny [→] ▶</button>
+    </div>
+    <div class="status-info" id="stepStatus"></div>
+  </div>
+
+  <script>
+    const ROZKLADY = {
+      "J1": {
+        "Janowice Szkoła": [
+          "Wieliczka Centrum Dw.",
+          "Wieliczka Szyb Daniłowicza",
+          "Wieliczka Klaśnieńska",
+          "Wieliczka Sąd",
+          "Wieliczka Solne Miasto",
+          "Wieliczka ul.J.Jedynaka",
+          "Grabówki Żłobek",
+          "Grabówki Krzyżówka",
+          "Siercza Zbiorniki",
+          "Siercza Stacja Paliw",
+          "Siercza Sosna",
+          "Siercza Sklep",
+          "Koźmice Wielkie Kopce",
+          "Koźmice Wielkie Stara Poczta",
+          "Janowice Wilga",
+          "Janowice Dwór",
+          "Janowice Pod Szkołą",
+          "Janowice Szkoła"
+        ],
+        "Wieliczka Centrum": [
+          "Janowice Szkoła",
+          "Janowice Szwaby",
+          "Janowice Granica",
+          "Janowice Panciawa I",
+          "Rzeszotary Panciawa",
+          "Janowice Panciawa I",
+          "Janowice Granica",
+          "Janowice Bałówka I",
+          "Janowice Bałówka II",
+          "Janowice Karczma",
+          "Koźmice Wielkie Podjanowice",
+          "Koźmice Wielkie Stara Poczta",
+          "Koźmice Wielkie Kopce",
+          "Siercza Sklep",
+          "Siercza Sosna",
+          "Siercza Zbiorniki",
+          "Grabówki Krzyżówka",
+          "Grabówki Żłobek",
+          "Wieliczka ul.J.Jedynaka",
+          "Wieliczka Solne Miasto",
+          "Wieliczka Sąd",
+          "Wieliczka Klaśnieńska",
+          "Wieliczka Centrum Dw."
+        ]
+      }
+    };
+
+    let currentLine = "J1";
+    let currentDir = "Janowice Szkoła";
+    let currentStep = 0;
+
+    const selectLine = document.getElementById("selectLine");
+    const selectDir = document.getElementById("selectDir");
+
+    function populateLines() {
+      selectLine.innerHTML = "";
+      Object.keys(ROZKLADY).forEach(line => {
+        const opt = document.createElement("option");
+        opt.value = line;
+        opt.textContent = line;
+        selectLine.appendChild(opt);
+      });
+      selectLine.value = currentLine;
+      populateDirs();
+    }
+
+    function populateDirs() {
+      selectDir.innerHTML = "";
+      const dirs = Object.keys(ROZKLADY[currentLine]);
+      dirs.forEach(dir => {
+        const opt = document.createElement("option");
+        opt.value = dir;
+        opt.textContent = dir;
+        selectDir.appendChild(opt);
+      });
+      if (!dirs.includes(currentDir)) currentDir = dirs[0];
+      selectDir.value = currentDir;
+      currentStep = 0;
+      renderBoard();
+    }
+
+    function onLineChange() {
+      currentLine = selectLine.value;
+      populateDirs();
+    }
+
+    function onDirChange() {
+      currentDir = selectDir.value;
+      currentStep = 0;
+      renderBoard();
+    }
+
+    function renderBeads(stops, activeIndex) {
+      const track = document.getElementById("routeTrack");
+      track.innerHTML = "";
+
+      const leftMargin = 95;
+      const rightMargin = 185;
+      const availableWidth = 1625 - leftMargin - rightMargin;
+
+      const count = stops.length;
+      const spacing = count > 1 ? availableWidth / (count - 1) : 0;
+
+      track.style.left = `${leftMargin}px`;
+      track.style.width = `${availableWidth}px`;
+
+      let labelFontSize = 23;
+      if (spacing < 85) {
+        labelFontSize = Math.max(15, Math.round(spacing * 0.27));
+      }
+
+      const showEveryTime = spacing < 65 ? 2 : 1;
+
+      stops.forEach((stop, idx) => {
+        const node = document.createElement("div");
+        node.className = "stop-node";
+        if (idx < activeIndex) node.classList.add("passed");
+        if (idx === activeIndex) node.classList.add("active");
+        node.style.left = `${idx * spacing}px`;
+
+        const label = document.createElement("div");
+        label.className = "stop-label-diag";
+        label.style.fontSize = `${labelFontSize}px`;
+        label.textContent = stop;
+
+        const circle = document.createElement("div");
+        circle.className = "stop-circle";
+
+        node.appendChild(label);
+        node.appendChild(circle);
+        track.appendChild(node);
+
+        if (idx < count - 1 && idx % showEveryTime === 0) {
+          const timeLbl = document.createElement("div");
+          timeLbl.className = "segment-time";
+          timeLbl.style.left = `${idx * spacing + spacing / 2}px`;
+          timeLbl.textContent = `${(idx + 1) * 60}"`;
+          track.appendChild(timeLbl);
+        }
+      });
+    }
+
+    function renderBoard() {
+      const stops = ROZKLADY[currentLine][currentDir];
+      const maxStep = (stops.length - 1) * 2;
+      if (currentStep < 0) currentStep = 0;
+      if (currentStep > maxStep) currentStep = maxStep;
+
+      const isNext = currentStep % 2 === 1;
+      const stopIndex = Math.ceil(currentStep / 2);
+      const labelTxt = isNext ? "Następny przystanek:" : "Przystanek:";
+      const stopTxt = stops[stopIndex];
+
+      document.getElementById("liniaFront").textContent = currentLine;
+      document.getElementById("kierunekFront").textContent = currentDir;
+      document.getElementById("etykietaFront").textContent = labelTxt;
+      document.getElementById("przystanekFront").textContent = stopTxt;
+
+      document.getElementById("liniaSide").textContent = currentLine;
+      document.getElementById("kierunekSide").textContent = currentDir.toUpperCase();
+      document.getElementById("etykietaSide").textContent = labelTxt;
+      document.getElementById("przystanekSide").textContent = stopTxt;
+      renderBeads(stops, stopIndex);
+
+      document.getElementById("stepStatus").textContent = 
+        `Przystanek ${stopIndex + 1} z ${stops.length} (${isNext ? "w drodze" : "na przystanku"})`;
+    }
+
+    function nextStep() {
+      const stops = ROZKLADY[currentLine][currentDir];
+      if (currentStep < (stops.length - 1) * 2) {
+        currentStep++;
+        renderBoard();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderBoard();
+      }
+    }
+
+    function togglePanel() {
+      document.getElementById("panel").classList.toggle("hidden");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT") return;
+      if (e.key === "ArrowRight") nextStep();
+      if (e.key === "ArrowLeft") prevStep();
+      if (e.key.toLowerCase() === "h") togglePanel();
+    });
+
+    const MIESIACE = [
+      "Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec",
+      "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"
+    ];
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const month = MIESIACE[now.getMonth()];
+      const yyyy = now.getFullYear();
+
+      const sep = now.getSeconds() % 2 === 0 ? ":" : " ";
+      const dateStr = `${dd} ${month} ${yyyy}`;
+
+      document.getElementById("czasFront").textContent = `${hh}${sep}${mm}`;
+      document.getElementById("dataFront").textContent = dateStr;
+
+      document.getElementById("czasSide").textContent = `${hh}:${mm}`;
+      document.getElementById("dataSide").textContent = dateStr;
+    }
+
+    function resize() {
+      const vpFront = document.getElementById("vpFront");
+      const screenFront = document.getElementById("screenFront");
+      screenFront.style.transform = `scale(${vpFront.clientWidth / 1600})`;
+
+      const vpSide = document.getElementById("vpSide");
+      const screenSide = document.getElementById("screenSide");
+      screenSide.style.transform = `scale(${vpSide.clientWidth / 1920})`;
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    populateLines();
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
